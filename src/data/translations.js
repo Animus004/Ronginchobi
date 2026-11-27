@@ -1,4 +1,8 @@
 const words = {
+  heritage: ['Our heritage', 'আমাদের ঐতিহ্য'],
+  heritageTitle: ['Before the', 'শুভদৃষ্টির'], heritageAccent: ['shubho drishti.', 'আগে।'],
+  heritageCopy: ['Someone draws an alpona at the door. In the courtyard, marigolds are strung for gaye holud. When we plan a wedding, we begin with the rituals your family wants to carry forward.', 'দরজার সামনে কেউ আলপনা আঁকছেন। উঠোনে গাঁদার মালা গাঁথা হচ্ছে গায়ে হলুদের জন্য। বিয়ের পরিকল্পনা শুরু করি আপনাদের বাড়ির সেই আচারগুলো দিয়েই, যেগুলো আপনারা ধরে রাখতে চান।'],
+  heritageAlt: ['Marigold garlands, banana leaves and brass vessels around a gaye holud seat.', 'গাঁদার মালা, কলাপাতা আর পিতলের পাত্রে সাজানো গায়ে হলুদের আসন।'],
   services: ['Services', 'পরিষেবা'], gallery: ['Gallery', 'গ্যালারি'], quote: ['Build a Quote', 'আনুমানিক বাজেট'], contact: ['Contact', 'যোগাযোগ'],
   brand: ['Ronginchobi', 'রঙিনছবি'], credit: ['BY PRABIN', 'প্রবীণের হাতে'], cinemaBrand: ['Past Memories by Prabin', 'পাস্ট মেমোরিজ বাই প্রবীণ'],
   language: ['Choose language', 'ভাষা বেছে নিন'], menu: ['Open menu', 'মেনু খুলুন'], close: ['Close', 'বন্ধ করুন'], skip: ['Skip to content', 'মূল অংশে যান'],

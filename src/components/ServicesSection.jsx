@@ -9,9 +9,9 @@ const icons = { cinema: Camera, digital: Globe2, venue: Landmark, decor: Flower2
 export default function ServicesSection({ services, onChoose }) {
   const { lang, t } = useLang()
   return (
-    <section className="section shell" id="services" aria-labelledby="services-title">
+    <section className="section shell" id="services" data-chapter="services" aria-labelledby="services-title">
       <SectionHeading id="services-title" kicker={t.serviceKicker} title={t.serviceTitle} accent={t.serviceAccent}>{t.serviceIntro}</SectionHeading>
-      <div className="service-grid grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3" data-reveal>
+      <div className="service-grid grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3" data-chapter-exit>
         {pillars.map((pillar) => {
           const Icon = icons[pillar.id]
           const items = services.filter((service) => service.pillar === pillar.id)

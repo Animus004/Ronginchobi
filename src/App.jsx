@@ -10,6 +10,7 @@ import { Alpona, AlponaDivider } from './components/Alpona'
 import Navbar, { Brand } from './components/Navbar'
 import SmoothScroll from './components/SmoothScroll'
 import Hero from './components/Hero'
+import HeritageSection from './components/HeritageSection'
 import ServicesSection from './components/ServicesSection'
 import GallerySection from './components/GallerySection'
 import QuoteBuilder from './components/QuoteBuilder'
@@ -53,13 +54,13 @@ function Footer({ settings }) {
   const location = localize(settings, 'location', lang)
   const year = new Intl.NumberFormat(locale, { useGrouping: false }).format(new Date().getFullYear())
   return (
-    <footer id="contact" className="site-footer">
+    <footer id="contact" className="site-footer" data-chapter="contact">
       <div className="shell">
-        <div className="footer-main" data-reveal>
+        <div className="footer-main">
           <div>
             <p className="eyebrow"><Alpona />{t.contact}</p>
-            <h2>{t.contactTitle} <em>{t.contactAccent}</em></h2>
-            <p>{t.contactCopy}</p>
+            <h2 data-chapter-enter>{t.contactTitle} <em>{t.contactAccent}</em></h2>
+            <p data-chapter-detail>{t.contactCopy}</p>
           </div>
           <div className="footer-actions">
             <a className="button button-light" href="#quote">{t.heroPrimary}</a>
@@ -80,11 +81,12 @@ function Home() {
   const catalog = useCatalog()
   const [openPillars, setOpenPillars] = useState(['cinema'])
   return (
-    <SmoothScroll>
+    <SmoothScroll catalog={catalog}>
       <div id="top" />
       <Navbar />
       <main id="main" tabIndex={-1}>
         <Hero />
+        <HeritageSection />
         <ServicesSection services={catalog.services} onChoose={(id) => setOpenPillars([id])} />
         <AlponaDivider />
         <GallerySection items={catalog.gallery} />

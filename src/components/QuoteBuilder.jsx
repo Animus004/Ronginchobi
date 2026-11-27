@@ -6,6 +6,7 @@ import { useLang } from '../context/LangContext'
 import { enquiryMessage, estimateQuote, formatRange, instagramLink, limits, validQuantity, whatsappLink } from '../lib/quote'
 import { supabase } from '../lib/supabase'
 import SectionHeading from './SectionHeading'
+import { AlponaDivider } from './Alpona'
 
 function SavedRequest({ lead, settings, onReset }) {
   const { t, locale } = useLang()
@@ -126,7 +127,7 @@ export default function QuoteBuilder({ services, liveCatalog, settings, openPill
   }
 
   return (
-    <section className="section quote-section" id="quote" aria-labelledby="quote-title">
+    <section className="section quote-section" id="quote" data-chapter="quote" aria-labelledby="quote-title">
       <div className="shell">
         <SectionHeading id="quote-title" kicker={t.quoteKicker} title={t.quoteTitle} accent={t.quoteAccent}>{t.quoteIntro}</SectionHeading>
         <div className="quote-layout">
@@ -208,6 +209,7 @@ export default function QuoteBuilder({ services, liveCatalog, settings, openPill
             </>}
           </aside>
         </div>
+        <div className="quote-seam" data-chapter-exit><AlponaDivider /></div>
       </div>
     </section>
   )

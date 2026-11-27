@@ -4,7 +4,7 @@ import { galleryCategories, localize } from '../data/translations'
 import { useLang } from '../context/LangContext'
 import { imageSource, videoSource } from '../lib/media'
 import SectionHeading from './SectionHeading'
-import { useGalleryMotion } from './SmoothScroll'
+import { useGalleryMotion } from '../hooks/albumMotion'
 
 function GalleryImage({ item, alt }) {
   const [failed, setFailed] = useState(false)
@@ -58,7 +58,7 @@ export default function GallerySection({ items }) {
   useGalleryMotion(scope, visibleItems.map((item) => `${item.id}:${item.image_url}`).join('|'))
 
   return (
-    <section className="gallery-section section" id="gallery" aria-labelledby="gallery-title">
+    <section className="gallery-section section" id="gallery" data-chapter="gallery" aria-labelledby="gallery-title">
       <div className="shell">
         <div className="gallery-heading">
           <SectionHeading id="gallery-title" kicker={t.galleryKicker} title={t.galleryTitle} accent={t.galleryAccent}>{t.galleryIntro}</SectionHeading>
@@ -66,7 +66,7 @@ export default function GallerySection({ items }) {
             {['all', ...galleryCategories].map((category) => <button className="chip" key={category} type="button" aria-pressed={filter === category} onClick={() => setFilter(category)}>{t[category]}</button>)}
           </div>
         </div>
-        <div className={`gallery-grid ${filter === 'all' && visibleItems.length >= 3 ? 'gallery-mosaic' : ''}`} ref={scope}>
+        <div className={`gallery-grid ${filter === 'all' && visibleItems.length >= 3 ? 'gallery-mosaic' : ''}`} ref={scope} data-chapter-exit>
           {visibleItems.map((item) => {
             const title = localize(item, 'title', lang)
             return <button type="button" className="gallery-card" key={item.id} data-parallax-card aria-label={`${t.openStory}: ${title}`} onClick={(event) => {

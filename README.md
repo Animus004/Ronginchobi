@@ -55,6 +55,12 @@ After an enquiry is saved, the site shows its reference UUID and available messa
 
 The optional integration starts with a Supabase **Database Webhook** on `public.leads` for `INSERT`. Point it at a secured server-side receiver and use `record.id` as the lead reference and deduplication key. The webhook contains contact details, so send it only to a receiver you control. For Instagram, configure a Meta app, a supported professional account, permissions, Ice Breakers for new conversations, and a webhook endpoint. Subscribe to the message, postback and referral events described by Meta. Match the inbound `referral.ref` to `record.id` server-side. Keep Meta secrets on the server. [Supabase Database Webhooks](https://supabase.com/docs/guides/database/webhooks) · [Instagram Messaging API](https://developers.facebook.com/documentation/business-messaging/instagram-messaging/)
 
+## Homepage scroll
+
+The homepage mounts `SmoothScroll` around the chapter sections in `src/App.jsx`. Lenis, GSAP and ScrollTrigger come with the existing dependencies. The GSAP ticker drives Lenis, touch input stays native, and the operating system’s reduced-motion setting disables the handoffs and parallax.
+
+Each chapter has a stationary `data-chapter` container. Its `data-chapter-exit` detail shares a scrubbed timeline with the next chapter’s `data-chapter-enter` heading and `data-chapter-detail` copy. To add a chapter, use those attributes and register its knot in `src/components/ScrollThread.jsx`. Normal fragment links work with the scroll controller. The admin route owns its native scroll.
+
 ## Sample images
 
 The compressed assets in [public/media](public/media) were made with built-in image generation. The scene briefs were a Bengali couple beneath rajbari marigolds, a bridal portrait in a North Kolkata rajbari, a marigold-and-banana-leaf gaye holud setup, and an ivory-floral wedding mandap on the Odisha coast.

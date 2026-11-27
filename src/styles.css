@@ -333,3 +333,35 @@ html[lang="bn"] .quote-prompt { font-size: 1.35rem; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
 }
+
+.album-wash, .album-spread { display: none; }
+.album-playing { height: calc(210svh - var(--header)); }
+.album-playing .album-stage {
+  position: sticky; top: var(--header); height: calc(100svh - var(--header));
+  overflow: clip; isolation: isolate; background: var(--color-ivory);
+}
+.album-playing .hero { height: 100%; padding-block: 1.8rem; }
+.album-playing .hero-content { position: relative; z-index: 2; }
+.album-playing .hero-figure { z-index: 3; width: min(100%, 480px, 53svh); }
+.album-playing .album-wash { display: block; position: absolute; inset: 0; opacity: 0; background: radial-gradient(ellipse at center, #a53437, #791a21 80%); }
+.album-playing .album-spread { display: block; position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.album-print { position: absolute; top: 38%; width: min(25%, 330px); height: 32%; object-fit: cover; padding: clamp(4px,.7vw,10px); background: var(--paper); border-bottom: clamp(8px,1.5vw,20px) solid var(--paper); box-shadow: 0 14px 28px #29130e45; }
+.album-print:first-child { left: 9%; }
+.album-print:nth-child(2) { right: 9%; object-position: 50% 40%; }
+.album-credit { position: absolute; inset: 6% 5% auto; text-align: center; font: italic 600 clamp(2.3rem,5.4vw,5.4rem)/1.1 var(--font-display); color: var(--color-ivory); }
+.album-playing .hero-frame { background: var(--color-ivory); }
+@media (max-width: 767px) {
+  .album-playing .hero { display: flex; flex-direction: column; justify-content: center; gap: .65rem; padding-block: .65rem; }
+  .album-playing .hero-content { width: 100%; }
+  .album-playing .hero h1 { font-size: clamp(2.45rem, 6.6svh, 4.3rem); margin-block: .6rem; }
+  .album-playing .hero h1 br:first-child { display: none; }
+  .album-playing .hero h1 em { margin-inline-start: .15em; }
+  .album-playing .hero-description { font-size: .92rem; line-height: 1.45; }
+  .album-playing .hero-actions { margin-top: .7rem; }
+  .album-playing .hero-figure { width: min(72%, 34svh); }
+  .album-playing .hero-frame img { aspect-ratio: 1.1; }
+  .album-credit { top: 22%; }
+  .album-print { top: 45%; width: 30%; height: 19%; }
+  .album-print:first-child { left: 3%; }
+  .album-print:nth-child(2) { right: 3%; }
+}

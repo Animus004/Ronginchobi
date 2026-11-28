@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef } from 'react'
 import { useLocation, useNavigate, useNavigationType } from 'react-router-dom'
 import gsap from 'gsap'
 
-function landingPosition(target) {
+export function landingPosition(target) {
   const page = document.documentElement
   const padding = parseFloat(getComputedStyle(page).scrollPaddingTop) || 0
   const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0

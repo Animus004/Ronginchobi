@@ -1,5 +1,6 @@
 import { useLang } from '../context/LangContext'
-import { Alpona, AlponaCorner } from './Alpona'
+import { AlponaCorner } from './Alpona'
+import { MotifDock } from './MotifJourney'
 
 export default function HeritageSection() {
   const { t } = useLang()
@@ -12,7 +13,7 @@ export default function HeritageSection() {
         <span className="heritage-corner" data-frame-depth><AlponaCorner /></span>
       </div>
       <div className="heritage-copy">
-        <p className="eyebrow"><Alpona />{t.heritage}</p>
+        <p className="eyebrow"><MotifDock kind="gaze" />{t.heritage}</p>
         <h2 id="heritage-title" data-chapter-enter>{t.heritageTitle} <em>{t.heritageAccent}</em></h2>
         <p data-chapter-detail>{t.heritageCopy}</p>
       </div>

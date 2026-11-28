@@ -129,7 +129,7 @@ export default function QuoteBuilder({ services, liveCatalog, settings, openPill
   return (
     <section className="section quote-section" id="quote" data-chapter="quote" aria-labelledby="quote-title">
       <div className="shell">
-        <SectionHeading id="quote-title" kicker={t.quoteKicker} title={t.quoteTitle} accent={t.quoteAccent}>{t.quoteIntro}</SectionHeading>
+        <SectionHeading id="quote-title" motif="sindoor" kicker={t.quoteKicker} title={t.quoteTitle} accent={t.quoteAccent}>{t.quoteIntro}</SectionHeading>
         <div className="quote-layout">
           <div className="quote-options">
             <fieldset className="quote-panel" aria-labelledby="event-details-title" disabled={pending || Boolean(saved)}>

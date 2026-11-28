@@ -4,6 +4,7 @@ import gsap from 'gsap'
 import { useLang } from '../context/LangContext'
 import { motionAllowed } from '../hooks/albumMotion'
 import { Alpona, AlponaCorner } from './Alpona'
+import { MotifDock } from './MotifJourney'
 
 // Leave room for both languages and the opening portrait before pinning.
 const albumMotionQuery = [
@@ -61,7 +62,7 @@ export default function Hero() {
           <div className="album-wash" aria-hidden="true" />
           <div className="hero shell">
             <div className="hero-content">
-              <p className="eyebrow"><span />{t.heroKicker}</p>
+              <p className="eyebrow"><MotifDock kind="footsteps" />{t.heroKicker}</p>
               <h1 id="hero-title">
                 {t.heroFirst}{' '}<br />
                 <em>{t.heroAccent}</em><br />

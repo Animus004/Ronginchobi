@@ -61,6 +61,8 @@ The homepage mounts `SmoothScroll` around the chapter sections in `src/App.jsx`.
 
 Each chapter has a stationary `data-chapter` container. Its `data-chapter-exit` detail shares a scrubbed timeline with the next chapter’s `data-chapter-enter` heading and `data-chapter-detail` copy. To add a chapter, use those attributes and register its knot in `src/components/ScrollThread.jsx`. Normal fragment links work with the scroll controller. The admin route owns its native scroll.
 
+The five illustrations in `WeddingMotifs.jsx` follow the homepage's golden thread. Place a `MotifDock` beside a section heading to set a landing point. `connectMotifJourney` measures those points on ScrollTrigger refresh and moves one decorative carrier as the page scrolls. With reduced motion, each illustration sits beside its own heading.
+
 ## Sample images
 
 The compressed assets in [public/media](public/media) were made with built-in image generation. The scene briefs were a Bengali couple beneath rajbari marigolds, a bridal portrait in a North Kolkata rajbari, a marigold-and-banana-leaf gaye holud setup, and an ivory-floral wedding mandap on the Odisha coast.

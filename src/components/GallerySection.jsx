@@ -61,7 +61,7 @@ export default function GallerySection({ items }) {
     <section className="gallery-section section" id="gallery" data-chapter="gallery" aria-labelledby="gallery-title">
       <div className="shell">
         <div className="gallery-heading">
-          <SectionHeading id="gallery-title" kicker={t.galleryKicker} title={t.galleryTitle} accent={t.galleryAccent}>{t.galleryIntro}</SectionHeading>
+          <SectionHeading id="gallery-title" motif="garland" kicker={t.galleryKicker} title={t.galleryTitle} accent={t.galleryAccent}>{t.galleryIntro}</SectionHeading>
           <div className="filters" role="group" aria-label={t.category}>
             {['all', ...galleryCategories].map((category) => <button className="chip" key={category} type="button" aria-pressed={filter === category} onClick={() => setFilter(category)}>{t[category]}</button>)}
           </div>

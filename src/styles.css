@@ -67,6 +67,14 @@ html[lang="bn"] :is(h1, h2) em { font-style: normal; }
 .eyebrow { display: flex; align-items: center; gap: .65rem; color: var(--gold-ink); font-size: .78rem; font-weight: 700; line-height: 1.5; letter-spacing: .15em; text-transform: uppercase; }
 html[lang="bn"] .eyebrow { letter-spacing: .045em; font-size: .9rem; }
 .eyebrow svg { width: 20px; height: 20px; flex: none; }
+.motif-dock, .motif-carrier { width: clamp(3.5rem, 5.5vw, 5rem); aspect-ratio: 1; pointer-events: none; }
+.motif-dock { display: inline-block; flex: none; }
+.motif-dock > svg { display: block; width: 100%; height: 100%; }
+.motif-carrier { display: none; position: fixed; z-index: 11; top: 0; left: 0; }
+.motif-carrier > svg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.motif-carrier [data-motif-part] { transform-box: fill-box; transform-origin: center; }
+.motifs-travelling .motif-dock > svg { visibility: hidden; }
+.motifs-travelling .motif-carrier { display: block; }
 .eyebrow > span:empty { width: 29px; height: 1px; background: var(--color-gold); flex: none; }
 
 .site-header { position: sticky; inset: 0 0 auto; z-index: 20; background: var(--color-ivory); border-bottom: 1px solid var(--line); }
@@ -335,6 +343,7 @@ html[lang="bn"] .quote-prompt { font-size: 1.35rem; }
 }
 
 .album-wash, .album-spread { display: none; }
+.album-stage, .album-reel { position: relative; }
 .album-playing { height: calc(210svh - var(--header)); }
 .album-playing .album-stage {
   position: sticky; top: var(--header); height: calc(100svh - var(--header));

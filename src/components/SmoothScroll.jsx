@@ -5,6 +5,8 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useLang } from '../context/LangContext'
 import { createChapterHandoffs, motionAllowed } from '../hooks/albumMotion'
+import { connectMotifJourney } from '../hooks/motifJourney'
+import { MotifCarrier } from './MotifJourney'
 import { useChapterAnchors } from '../hooks/useChapterAnchors'
 import ScrollThread, { connectThread } from './ScrollThread'
 
@@ -27,6 +29,7 @@ export default function SmoothScroll({ children, catalog }) {
       lenis.on('scroll', ScrollTrigger.update)
       gsap.ticker.add(tick)
       createChapterHandoffs(chapters)
+      const disconnectMotifs = connectMotifJourney(page)
       for (const frame of page.querySelectorAll('[data-frame-depth]')) {
         gsap.fromTo(frame, { y: -7 }, {
           y: 7, ease: 'none',
@@ -34,6 +37,7 @@ export default function SmoothScroll({ children, catalog }) {
         })
       }
       return () => {
+        disconnectMotifs()
         gsap.ticker.remove(tick)
         lenis.destroy()
         engine.current = null
@@ -75,6 +79,7 @@ export default function SmoothScroll({ children, catalog }) {
 
   return <div ref={root} onClick={followAnchor}>
     <ScrollThread />
+    <MotifCarrier />
     {children}
   </div>
 }

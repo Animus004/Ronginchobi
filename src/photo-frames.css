@@ -26,10 +26,15 @@
   --photo-rim: #858865;
 }
 
+[data-photo-frame] {
+  --print-shadow: 0 6px 14px #321f161c;
+}
+
 .photo-matte {
   border: 1px solid var(--photo-edge);
   border-radius: var(--photo-radius);
   background-color: var(--photo-paper);
+  box-shadow: var(--print-shadow);
 }
 
 .photo-opening {

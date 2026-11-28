@@ -7,13 +7,13 @@
 }
 
 .chapter-album[data-album-reel="leaf"] {
-  --wash-light: #617954;
-  --wash-dark: #334d3c;
+  --wash-light: #777d45;
+  --wash-dark: #414a29;
 }
 
-.chapter-album[data-album-reel="indigo"] {
-  --wash-light: #566984;
-  --wash-dark: #2e3c58;
+.gallery-photo[data-print-from="olive"] img {
+  inset: 0;
+  height: 100%;
 }
 
 .chapter-album-stage {

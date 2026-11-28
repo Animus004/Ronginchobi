@@ -61,9 +61,9 @@ The homepage mounts `SmoothScroll` around the chapter sections in `src/App.jsx`.
 
 Each chapter has a stationary `data-chapter` container. Its `data-chapter-exit` detail shares a scrubbed timeline with the next chapter’s `data-chapter-enter` heading and `data-chapter-detail` copy. To add a chapter, use those attributes and register its knot in `src/components/ScrollThread.jsx`. Normal fragment links work with the scroll controller. The admin route owns its native scroll.
 
-The five illustrations in `WeddingMotifs.jsx` follow the homepage's golden thread. Place a `MotifDock` beside a section heading to set a landing point. `connectMotifJourney` measures those points on ScrollTrigger refresh and moves one decorative carrier as the page scrolls. With reduced motion, each illustration sits beside its own heading.
+Four illustrations in `WeddingMotifs.jsx` follow the homepage's golden thread. The paan pata stays at the Services heading. Place a `MotifDock` beside a section heading to set a landing point. `connectMotifJourney` measures those points on ScrollTrigger refresh and moves one decorative carrier as the page scrolls. With reduced motion, each illustration sits beside its own heading.
 
-The photo transitions pair a `data-print-from` frame with a matching `data-print-to` frame. The opening gaye holud print becomes the Heritage photograph, stays beside the service cards, and moves from its sticky frame into the centre of the mustard album. `AlbumSpread` opens three prints at the end of Services, Gallery and the quote builder, then sends one into the next chapter. The Gallery handoff lands on its clickable featured photo and follows the selected filter. The reduced-motion layout shows the landing photographs in their chapter frames.
+The photo transitions pair a `data-print-from` frame with a matching `data-print-to` frame. The opening gaye holud print becomes the Heritage photograph, then follows the gold timeline as a miniature through Services before opening the mustard spread. The next handoff lands on the featured Gallery card, and the coastal Gallery image opens the olive spread. The quote builder flows directly into Contact. With reduced motion, photos sit in their chapter frames.
 
 ## Sample images
 

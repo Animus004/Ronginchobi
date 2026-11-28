@@ -7,8 +7,7 @@ import { localize } from './data/translations'
 import { instagramLink, whatsappLink } from './lib/quote'
 import { supabase } from './lib/supabase'
 import { Alpona } from './components/Alpona'
-import { albumPrints, ChapterPrint } from './components/AlbumPrints'
-import AlbumSpread from './components/AlbumSpread'
+import { ChapterPrint } from './components/AlbumPrints'
 import Navbar, { Brand } from './components/Navbar'
 import SmoothScroll from './components/SmoothScroll'
 import Hero from './components/Hero'
@@ -94,7 +93,6 @@ function Home() {
         <GallerySection items={catalog.gallery} />
         <QuoteBuilder services={catalog.services} liveCatalog={catalog.live} settings={catalog.settings} openPillars={openPillars}
           togglePillar={(id) => setOpenPillars((open) => open.includes(id) ? open.filter((value) => value !== id) : [...open, id])} />
-        <AlbumSpread tone="indigo" center={albumPrints.quote} left={albumPrints.contact} right={albumPrints.heritage} to="contact" />
       </main>
       <Footer settings={catalog.settings} />
     </SmoothScroll>

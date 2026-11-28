@@ -63,7 +63,7 @@ export default function SmoothScroll({ children, catalog }) {
     observer.observe(page.querySelector('header'))
     const gallery = new MutationObserver(schedule)
     gallery.observe(page.querySelector('#gallery'), {
-      childList: true, subtree: true, attributes: true, attributeFilter: ['data-print-to'],
+      childList: true, subtree: true, attributes: true, attributeFilter: ['data-print-to', 'data-print-from'],
     })
     page.addEventListener('load', schedule, true)
     page.addEventListener('error', schedule, true)

@@ -59,24 +59,24 @@ export default function GallerySection({ items }) {
   const visibleItems = items.filter((item) => filter === 'all' || item.category === filter)
   const lead = visibleItems.find((item) => imageSource(item.image_url) === albumPrints.gallery)
     || visibleItems.find((item) => imageSource(item.image_url))
+  const coastalCard = visibleItems.find((item) => imageSource(item.image_url) === albumPrints.contact)
   const leadImage = lead ? imageSource(lead.image_url) : ''
-  const leadInCenter = leadImage === albumPrints.services
+  const leadInCenter = leadImage === albumPrints.mustard
   const entryLeft = leadInCenter ? albumPrints.gallery : (leadImage || albumPrints.gallery)
-  const exitCenter = leadImage && leadImage !== albumPrints.quote ? leadImage : albumPrints.gallery
-  const entryRight = [albumPrints.contact, albumPrints.quote, albumPrints.gallery].find((src) => src !== entryLeft && src !== albumPrints.services)
-  const exitLeft = [albumPrints.services, albumPrints.contact, albumPrints.gallery].find((src) => src !== exitCenter && src !== albumPrints.quote)
+  const entryRight = [albumPrints.contact, albumPrints.quote, albumPrints.gallery].find((src) => src !== entryLeft && src !== albumPrints.mustard)
   const remainingItems = visibleItems.filter((item) => item !== lead)
   useGalleryMotion(scope, visibleItems.map((item) => `${item.id}:${item.image_url}`).join('|'))
 
   function renderCard(item) {
     const title = localize(item, 'title', lang)
     const isLead = item === lead
-    return <button type="button" className="gallery-card" key={item.id} data-parallax-card={isLead ? undefined : ''} aria-label={`${t.openStory}: ${title}`} onClick={(event) => {
+    const isCoastalCard = item === coastalCard
+    return <button type="button" className="gallery-card" key={item.id} data-parallax-card={isLead || isCoastalCard ? undefined : ''} aria-label={`${t.openStory}: ${title}`} onClick={(event) => {
       opener.current = event.currentTarget
       setStory(item)
     }}>
-      <span className="gallery-photo" data-print-to={isLead ? 'gallery' : undefined}>
-        <GalleryImage key={item.image_url} item={item} alt="" featured={isLead} />
+      <span className="gallery-photo" data-print-to={isLead ? 'gallery' : undefined} data-print-from={isCoastalCard ? 'olive' : undefined}>
+        <GalleryImage key={item.image_url} item={item} alt="" featured={isLead || isCoastalCard} />
       </span>
       <span className="gallery-overlay">
         <span className="eyebrow">{t[item.category]} {localize(item, 'location', lang) && `· ${localize(item, 'location', lang)}`}</span>
@@ -111,7 +111,7 @@ export default function GallerySection({ items }) {
           opener.current?.focus()
         }} />}
       </section>
-      <AlbumSpread tone="leaf" center={exitCenter} left={exitLeft} right={albumPrints.quote} to="quote" departure="right" />
+      <AlbumSpread tone="leaf" center={albumPrints.contact} left={albumPrints.gallery} right={albumPrints.quote} from="olive" to="quote" departure="right" />
     </>
   )
 }

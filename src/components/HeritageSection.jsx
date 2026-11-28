@@ -7,7 +7,7 @@ export default function HeritageSection() {
   const { t } = useLang()
   return <section id="heritage" data-chapter="heritage" className="heritage-section" aria-labelledby="heritage-title">
     <div className="shell heritage-spread">
-      <div className="heritage-plate" data-print-to="heritage" data-print-from="services">
+      <div className="heritage-plate" data-print-to="heritage" data-print-from="mustard">
         <div className="heritage-photo">
           <img src={albumPrints.heritage} width="1000" height="750" loading="lazy" alt={t.heritageAlt} />
         </div>

@@ -3,6 +3,7 @@ import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { useLang } from '../context/LangContext'
 import { motionAllowed } from '../hooks/albumMotion'
+import { photoFrame } from '../lib/photoFrames'
 import { Alpona, AlponaCorner } from './Alpona'
 import { MotifDock } from './MotifJourney'
 import { albumPrints } from './AlbumPrints'
@@ -77,16 +78,20 @@ export default function Hero() {
             </div>
             <figure className="hero-figure">
               <span className="hero-flower" data-frame-depth><Alpona /></span>
-              <div className="hero-frame">
-                <img src="/media/bengali-wedding.webp" width="1000" height="1500" alt={t.heroAlt} fetchPriority="high" />
+              <div className="hero-frame photo-matte" data-photo-frame={photoFrame(albumPrints.quote)}>
+                <img className="photo-opening" src={albumPrints.quote} width="1000" height="1500" alt={t.heroAlt} fetchPriority="high" />
               </div>
               <AlponaCorner className="hero-corner" />
               <figcaption><Alpona />{t.cinemaBrand}</figcaption>
             </figure>
           </div>
           <div className="album-spread" aria-hidden="true">
-            <img className="album-print" data-print-from="heritage" src={albumPrints.heritage} alt="" />
-            <img className="album-print" src="/media/rajbari-wedding.webp" alt="" />
+            <div className="album-print photo-matte" data-photo-frame={photoFrame(albumPrints.heritage)} data-print-from="heritage">
+              <div className="photo-opening"><img src={albumPrints.heritage} alt="" /></div>
+            </div>
+            <div className="album-print photo-matte" data-photo-frame={photoFrame(albumPrints.gallery)}>
+              <div className="photo-opening"><img src={albumPrints.gallery} alt="" /></div>
+            </div>
             <p className="album-credit">{t.cinemaBrand}</p>
           </div>
         </div>

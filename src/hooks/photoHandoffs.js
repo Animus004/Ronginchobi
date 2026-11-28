@@ -133,6 +133,7 @@ export function connectPhotoHandoffs(page) {
         // Gallery filters and catalog changes can replace the landing card.
         // Leave the real card visible while the matching flight image loads.
         if (!source?.offsetWidth || !target?.offsetWidth || !sourcePhoto?.src || sourcePhoto.src !== targetPhoto?.src) continue
+        flight.node.dataset.photoFrame = source.dataset.photoFrame ?? target.dataset.photoFrame
         if (image.src !== sourcePhoto.src) image.src = sourcePhoto.src
         if (!image.complete || !image.naturalWidth) continue
         flight.from = measureFrame(source, scroll)

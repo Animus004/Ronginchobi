@@ -3,10 +3,12 @@ import { ImageOff, Play, X } from 'lucide-react'
 import { galleryCategories, localize } from '../data/translations'
 import { useLang } from '../context/LangContext'
 import { imageSource, videoSource } from '../lib/media'
+import { photoFrame } from '../lib/photoFrames'
 import { albumPrints } from './AlbumPrints'
 import AlbumSpread from './AlbumSpread'
 import SectionHeading from './SectionHeading'
 import { useGalleryMotion } from '../hooks/albumMotion'
+import '../gallery-frames.css'
 
 function GalleryImage({ item, alt, featured = false }) {
   const [failed, setFailed] = useState(false)
@@ -37,7 +39,11 @@ function StoryDialog({ item, onClose }) {
     }}>
       <button type="button" className="icon-button dialog-close" aria-label={t.close} onClick={() => dialog.current.close()} autoFocus><X /></button>
       <div className="story-media">
-        {play && video ? <iframe src={video.embed} title={title} referrerPolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowFullScreen /> : <GalleryImage item={item} alt={title} />}
+        {play && video ? <iframe src={video.embed} title={title} referrerPolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowFullScreen /> : (
+          <div className="story-photo photo-matte" data-photo-frame={photoFrame(imageSource(item.image_url), item.category)}>
+            <div className="photo-opening"><GalleryImage item={item} alt={title} /></div>
+          </div>
+        )}
         {!play && video && <button className="button button-primary play-button" type="button" onClick={() => setPlay(true)}><Play size={18} />{t.playFilm}</button>}
       </div>
       <div className="story-content">
@@ -69,14 +75,15 @@ export default function GallerySection({ items }) {
 
   function renderCard(item) {
     const title = localize(item, 'title', lang)
+    const frame = photoFrame(imageSource(item.image_url), item.category)
     const isLead = item === lead
     const isCoastalCard = item === coastalCard
-    return <button type="button" className="gallery-card" key={item.id} data-parallax-card={isLead || isCoastalCard ? undefined : ''} aria-label={`${t.openStory}: ${title}`} onClick={(event) => {
+    return <button type="button" className="gallery-card" key={item.id} data-photo-frame={frame} data-parallax-card={isLead || isCoastalCard ? undefined : ''} aria-label={`${t.openStory}: ${title}`} onClick={(event) => {
       opener.current = event.currentTarget
       setStory(item)
     }}>
-      <span className="gallery-photo" data-print-to={isLead ? 'gallery' : undefined} data-print-from={isCoastalCard ? 'olive' : undefined}>
-        <GalleryImage key={item.image_url} item={item} alt="" featured={isLead || isCoastalCard} />
+      <span className="gallery-photo photo-matte" data-photo-frame={frame} data-print-to={isLead ? 'gallery' : undefined} data-print-from={isCoastalCard ? 'olive' : undefined}>
+        <span className="photo-opening"><GalleryImage key={item.image_url} item={item} alt="" featured={isLead || isCoastalCard} /></span>
       </span>
       <span className="gallery-overlay">
         <span className="eyebrow">{t[item.category]} {localize(item, 'location', lang) && `· ${localize(item, 'location', lang)}`}</span>
@@ -88,7 +95,7 @@ export default function GallerySection({ items }) {
 
   return (
     <>
-      <AlbumSpread tone="mustard" center={albumPrints.mustard} left={entryLeft} right={entryRight} from="mustard" to={leadImage ? 'gallery' : undefined} departure={leadInCenter ? 'center' : 'left'} />
+      <AlbumSpread tone="mustard" center={albumPrints.mustard} left={entryLeft} leftFrame={leadInCenter ? undefined : photoFrame(entryLeft, lead?.category)} right={entryRight} from="mustard" to={leadImage ? 'gallery' : undefined} departure={leadInCenter ? 'center' : 'left'} />
       <section className="gallery-section section" id="gallery" data-chapter="gallery" aria-labelledby="gallery-title">
         <div className="shell" ref={scope}>
           <div className={lead ? 'chapter-photo-intro gallery-photo-intro' : undefined}>

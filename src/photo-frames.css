@@ -1,0 +1,42 @@
+[data-photo-frame="couple"] {
+  --photo-radius: 50% 50% 2px 2px / 39% 39% 2px 2px;
+  --photo-paper: #fffbef;
+  --photo-edge: #b19152;
+  --photo-rim: #b69558;
+}
+
+[data-photo-frame="marigold"] {
+  --photo-radius: 30% 30% 3% 3% / 21% 21% 4% 4%;
+  --photo-paper: #fff4d9;
+  --photo-edge: #b38a38;
+  --photo-rim: #bc9145;
+}
+
+[data-photo-frame="rajbari"] {
+  --photo-radius: 50% 50% 5% 5% / 30% 30% 7% 7%;
+  --photo-paper: #fff3e9;
+  --photo-edge: #a66e61;
+  --photo-rim: #94634e;
+}
+
+[data-photo-frame="coast"] {
+  --photo-radius: 16% 16% 12% 12% / 25% 25% 18% 18%;
+  --photo-paper: #fcf9e8;
+  --photo-edge: #878a62;
+  --photo-rim: #858865;
+}
+
+.photo-matte {
+  border: 1px solid var(--photo-edge);
+  border-radius: var(--photo-radius);
+  background-color: var(--photo-paper);
+}
+
+.photo-opening {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--photo-radius);
+}
+
+.photo-matte .photo-opening { box-shadow: 0 0 0 1px var(--photo-rim); }

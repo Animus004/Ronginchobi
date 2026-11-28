@@ -1,5 +1,3 @@
-import { AlponaDivider } from './Alpona'
-
 export const albumPrints = {
   heritage: '/media/gaye-holud.webp',
   services: '/media/gaye-holud.webp',
@@ -14,20 +12,11 @@ export function ChapterPrint({ to }) {
   </div>
 }
 
-export function PrintDeparture({ to }) {
-  return <div className="print-departure" aria-hidden="true">
-    <AlponaDivider />
-    <div className="chapter-print departure-print" data-print-from={to}>
-      <img src={albumPrints[to]} alt="" decoding="async" loading="lazy" />
-    </div>
-  </div>
-}
-
 export function PhotoLayer() {
   return <div className="photo-layer" data-photo-layer="" aria-hidden="true">
-    {Object.entries(albumPrints).map(([chapter, src]) => (
+    {Object.keys(albumPrints).map(chapter => (
       <div className="photo-flight" key={chapter} data-photo-flight={chapter} hidden>
-        <div className="photo-flight-crop"><img src={src} alt="" decoding="async" /></div>
+        <div className="photo-flight-crop"><img alt="" decoding="async" /></div>
       </div>
     ))}
   </div>

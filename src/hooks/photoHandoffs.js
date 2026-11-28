@@ -7,15 +7,16 @@ const layerHeight = 240
 const mix = (a, b, t) => a + (b - a) * t
 const pixels = (value) => parseFloat(value) || 0
 const smooth = (value) => value * value * (3 - 2 * value)
+const framePhoto = (frame) => frame?.matches('img') ? frame : frame?.querySelector('img')
 
 function measureFrame(frame, scroll) {
   const rect = frame.getBoundingClientRect()
   const width = frame.offsetWidth
   const height = frame.offsetHeight
-  const photo = frame.matches('img') ? frame : frame.querySelector('img')
+  const photo = framePhoto(frame)
   const style = getComputedStyle(frame)
   const photoStyle = getComputedStyle(photo)
-  const stage = frame.closest('.album-playing .album-stage')
+  const stage = frame.closest('.album-playing .album-stage, [data-album-stage]')
   const matrix = new DOMMatrixReadOnly(style.transform === 'none' ? undefined : style.transform)
   const position = photoStyle.objectPosition.split(' ').map(pixels)
   return {
@@ -24,7 +25,7 @@ function measureFrame(frame, scroll) {
       ? stage.parentElement.getBoundingClientRect().bottom + scroll - stage.offsetHeight + frame.offsetTop + height / 2
       : rect.top + scroll + rect.height / 2,
     width, height,
-    angle: stage ? -9 : Math.atan2(matrix.b, matrix.a) * 180 / Math.PI,
+    angle: stage ? Number(frame.dataset.releaseAngle ?? -9) : Math.atan2(matrix.b, matrix.a) * 180 / Math.PI,
     left: pixels(style.paddingLeft) + pixels(style.borderLeftWidth),
     right: pixels(style.paddingRight) + pixels(style.borderRightWidth),
     top: pixels(style.paddingTop) + pixels(style.borderTopWidth),
@@ -62,23 +63,18 @@ function draw(flight, scroll) {
 }
 
 export function connectPhotoHandoffs(page) {
-  const flights = Array.from(page.querySelectorAll('[data-photo-flight]'), node => {
-    const chapter = node.dataset.photoFlight
-    return {
-      node,
-      crop: node.querySelector('.photo-flight-crop'),
-      image: node.querySelector('img'),
-      source: page.querySelector(`[data-print-from="${chapter}"]`),
-      target: page.querySelector(`[data-print-to="${chapter}"]`),
-    }
-  })
+  const flights = Array.from(page.querySelectorAll('[data-photo-flight]'), node => ({
+    node, chapter: node.dataset.photoFlight,
+    crop: node.querySelector('.photo-flight-crop'),
+    image: node.querySelector('img'),
+  }))
 
   function render(scroll) {
     for (const flight of flights) {
       const before = flight.ready && scroll < flight.end
       const departing = flight.ready && scroll >= flight.start
-      flight.target.toggleAttribute('data-print-pending', before)
-      flight.source.toggleAttribute('data-print-departed', departing)
+      flight.target?.toggleAttribute('data-print-pending', Boolean(before))
+      flight.source?.toggleAttribute('data-print-departed', Boolean(departing))
       flight.node.hidden = !(before && departing)
       if (!flight.node.hidden) draw(flight, scroll)
     }
@@ -91,12 +87,24 @@ export function connectPhotoHandoffs(page) {
       const height = window.innerHeight
       let landing = 0
       for (const flight of flights) {
-        const { source, target, image } = flight
+        const { image, chapter } = flight
+        const source = page.querySelector(`[data-print-from="${chapter}"]`)
+        const target = page.querySelector(`[data-print-to="${chapter}"]`)
+        if (source !== flight.source) flight.source?.removeAttribute('data-print-departed')
+        if (target !== flight.target) flight.target?.removeAttribute('data-print-pending')
+        flight.source = source
+        flight.target = target
         flight.ready = false
-        if (!source.offsetWidth || !target.offsetWidth || !image.naturalWidth) continue
+        const sourcePhoto = framePhoto(source)
+        const targetPhoto = framePhoto(target)
+        // Gallery filters and catalog changes can replace the landing card.
+        // Leave the real card visible while the matching flight image loads.
+        if (!source?.offsetWidth || !target?.offsetWidth || !sourcePhoto?.src || sourcePhoto.src !== targetPhoto?.src) continue
+        if (image.src !== sourcePhoto.src) image.src = sourcePhoto.src
+        if (!image.complete || !image.naturalWidth) continue
         flight.from = measureFrame(source, scroll)
         flight.to = measureFrame(target, scroll)
-        const reel = source.closest('.album-playing')
+        const reel = source.closest('.album-playing, [data-album-reel]')
         const launch = reel
           ? reel.getBoundingClientRect().bottom + scroll - height
           : Math.min(flight.from.y - height * 0.42, flight.to.y - height * 0.89)
@@ -106,7 +114,7 @@ export function connectPhotoHandoffs(page) {
         if (flight.ready) landing = flight.end
         flight.tuck = window.innerWidth < 768 ? 0.38 : 0.15
         flight.lane = null
-        if (flight.node.dataset.photoFlight === 'services') {
+        if (chapter === 'services') {
           const copy = page.querySelector('.heritage-copy')
           const lane = pixels(getComputedStyle(copy).paddingRight)
           if (lane) flight.lane = { x: copy.getBoundingClientRect().right - lane / 2, width: lane * 0.85 }
@@ -120,8 +128,8 @@ export function connectPhotoHandoffs(page) {
   return () => {
     trigger.kill()
     for (const { source, target, node } of flights) {
-      source.removeAttribute('data-print-departed')
-      target.removeAttribute('data-print-pending')
+      source?.removeAttribute('data-print-departed')
+      target?.removeAttribute('data-print-pending')
       node.hidden = true
     }
   }

@@ -4,7 +4,7 @@ import 'lenis/dist/lenis.css'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useLang } from '../context/LangContext'
-import { createChapterHandoffs, motionAllowed } from '../hooks/albumMotion'
+import { createAlbumSpreads, createChapterHandoffs, motionAllowed } from '../hooks/albumMotion'
 import { connectPhotoHandoffs } from '../hooks/photoHandoffs'
 import { connectMotifJourney } from '../hooks/motifJourney'
 import { MotifCarrier } from './MotifJourney'
@@ -31,6 +31,7 @@ export default function SmoothScroll({ children, catalog }) {
       lenis.on('scroll', ScrollTrigger.update)
       gsap.ticker.add(tick)
       createChapterHandoffs(chapters)
+      createAlbumSpreads(page)
       const disconnectMotifs = connectMotifJourney(page)
       const disconnectPhotos = connectPhotoHandoffs(page)
       for (const frame of page.querySelectorAll('[data-frame-depth]')) {
@@ -60,6 +61,10 @@ export default function SmoothScroll({ children, catalog }) {
     const observer = new ResizeObserver(schedule)
     for (const section of chapters) observer.observe(section)
     observer.observe(page.querySelector('header'))
+    const gallery = new MutationObserver(schedule)
+    gallery.observe(page.querySelector('#gallery'), {
+      childList: true, subtree: true, attributes: true, attributeFilter: ['data-print-to'],
+    })
     page.addEventListener('load', schedule, true)
     page.addEventListener('error', schedule, true)
     document.fonts?.ready.then(schedule)
@@ -71,6 +76,7 @@ export default function SmoothScroll({ children, catalog }) {
       refresh.current = null
       job.kill()
       observer.disconnect()
+      gallery.disconnect()
       page.removeEventListener('load', schedule, true)
       page.removeEventListener('error', schedule, true)
       document.fonts?.removeEventListener('loadingdone', schedule)

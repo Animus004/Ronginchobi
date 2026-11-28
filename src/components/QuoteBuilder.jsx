@@ -6,7 +6,7 @@ import { useLang } from '../context/LangContext'
 import { enquiryMessage, estimateQuote, formatRange, instagramLink, limits, validQuantity, whatsappLink } from '../lib/quote'
 import { supabase } from '../lib/supabase'
 import SectionHeading from './SectionHeading'
-import { ChapterPrint, PrintDeparture } from './AlbumPrints'
+import { ChapterPrint } from './AlbumPrints'
 
 function SavedRequest({ lead, settings, onReset }) {
   const { t, locale } = useLang()
@@ -212,7 +212,6 @@ export default function QuoteBuilder({ services, liveCatalog, settings, openPill
             </>}
           </aside>
         </div>
-        <PrintDeparture to="contact" />
       </div>
     </section>
   )

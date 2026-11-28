@@ -1,0 +1,92 @@
+.chapter-album {
+  --wash-light: #d4ad48;
+  --wash-dark: #9e711b;
+  position: relative;
+  height: calc(175svh - var(--header));
+  pointer-events: none;
+}
+
+.chapter-album[data-album-reel="leaf"] {
+  --wash-light: #617954;
+  --wash-dark: #334d3c;
+}
+
+.chapter-album[data-album-reel="indigo"] {
+  --wash-light: #566984;
+  --wash-dark: #2e3c58;
+}
+
+.chapter-album-stage {
+  --center-width: min(43%, 43rem, 87svh);
+  --side-width: min(25%, 24rem, 50svh);
+  --side-height: min(22vw, 21rem, 43svh);
+  --side-inset: max(4.5%, calc(50% - 42rem));
+  position: sticky;
+  top: var(--header);
+  height: calc(100svh - var(--header));
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  overflow: clip;
+  background-color: var(--color-ivory);
+}
+
+.chapter-album-wash {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 54% 38%, transparent 35%, #27171326 100%),
+    radial-gradient(ellipse at 35% 35%, var(--wash-light) 4%, var(--wash-dark) 98%);
+}
+
+.chapter-album-print {
+  --matte: clamp(4px, .65vw, 10px);
+  box-sizing: border-box;
+  padding: var(--matte);
+  padding-bottom: calc(var(--matte) * 2);
+  background: var(--paper);
+  box-shadow: 0 1px 2px #23150b36, 0 12px 28px #291a1138;
+}
+
+.chapter-album-print img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.chapter-album-center {
+  position: relative;
+  z-index: 2;
+  width: var(--center-width);
+  aspect-ratio: 1.46;
+}
+
+.chapter-album[data-album-reel="mustard"] .chapter-album-center img { object-position: 50% 68%; }
+
+.chapter-album-side {
+  position: absolute;
+  z-index: 1;
+  width: var(--side-width);
+  height: var(--side-height);
+  top: calc(53% - var(--side-height) / 2);
+}
+
+.chapter-album-side[data-album-side="left"] { left: var(--side-inset); }
+.chapter-album-side[data-album-side="right"] { right: var(--side-inset); }
+
+@media (max-width: 640px) {
+  .chapter-album-stage {
+    --center-width: min(55%, 70svh);
+    --side-width: min(32%, 40svh);
+    --side-height: min(36vw, 43svh);
+    --side-inset: 4.5%;
+  }
+
+  .chapter-album-side[data-album-side="left"] { top: calc(45% - var(--side-height) / 2); }
+  .chapter-album-side[data-album-side="right"] { top: calc(56% - var(--side-height) / 2); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chapter-album { display: none; }
+}

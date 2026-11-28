@@ -3,15 +3,16 @@ import { ImageOff, Play, X } from 'lucide-react'
 import { galleryCategories, localize } from '../data/translations'
 import { useLang } from '../context/LangContext'
 import { imageSource, videoSource } from '../lib/media'
-import { ChapterPrint, PrintDeparture } from './AlbumPrints'
+import { albumPrints } from './AlbumPrints'
+import AlbumSpread from './AlbumSpread'
 import SectionHeading from './SectionHeading'
 import { useGalleryMotion } from '../hooks/albumMotion'
 
-function GalleryImage({ item, alt }) {
+function GalleryImage({ item, alt, featured = false }) {
   const [failed, setFailed] = useState(false)
   const src = imageSource(item.image_url)
   if (!src || failed) return <span className="image-placeholder" aria-hidden="true"><ImageOff size={36} strokeWidth={1} /></span>
-  return <img src={src} alt={alt} loading="lazy" decoding="async" onError={() => setFailed(true)} />
+  return <img src={src} alt={alt} loading={featured ? 'eager' : 'lazy'} decoding="async" onError={() => setFailed(true)} />
 }
 
 function StoryDialog({ item, onClose }) {
@@ -56,44 +57,61 @@ export default function GallerySection({ items }) {
   const scope = useRef(null)
   const opener = useRef(null)
   const visibleItems = items.filter((item) => filter === 'all' || item.category === filter)
+  const lead = visibleItems.find((item) => imageSource(item.image_url) === albumPrints.gallery)
+    || visibleItems.find((item) => imageSource(item.image_url))
+  const leadImage = lead ? imageSource(lead.image_url) : ''
+  const leadInCenter = leadImage === albumPrints.services
+  const entryLeft = leadInCenter ? albumPrints.gallery : (leadImage || albumPrints.gallery)
+  const exitCenter = leadImage && leadImage !== albumPrints.quote ? leadImage : albumPrints.gallery
+  const entryRight = [albumPrints.contact, albumPrints.quote, albumPrints.gallery].find((src) => src !== entryLeft && src !== albumPrints.services)
+  const exitLeft = [albumPrints.services, albumPrints.contact, albumPrints.gallery].find((src) => src !== exitCenter && src !== albumPrints.quote)
+  const remainingItems = visibleItems.filter((item) => item !== lead)
   useGalleryMotion(scope, visibleItems.map((item) => `${item.id}:${item.image_url}`).join('|'))
 
+  function renderCard(item) {
+    const title = localize(item, 'title', lang)
+    const isLead = item === lead
+    return <button type="button" className="gallery-card" key={item.id} data-parallax-card={isLead ? undefined : ''} aria-label={`${t.openStory}: ${title}`} onClick={(event) => {
+      opener.current = event.currentTarget
+      setStory(item)
+    }}>
+      <span className="gallery-photo" data-print-to={isLead ? 'gallery' : undefined}>
+        <GalleryImage key={item.image_url} item={item} alt="" featured={isLead} />
+      </span>
+      <span className="gallery-overlay">
+        <span className="eyebrow">{t[item.category]} {localize(item, 'location', lang) && `· ${localize(item, 'location', lang)}`}</span>
+        <strong>{title}</strong>
+      </span>
+      {videoSource(item.embed_url) && <span className="gallery-play"><Play size={18} aria-hidden="true" /></span>}
+    </button>
+  }
+
   return (
-    <section className="gallery-section section" id="gallery" data-chapter="gallery" aria-labelledby="gallery-title">
-      <div className="shell">
-        <div className="chapter-photo-intro gallery-photo-intro">
-          <ChapterPrint to="gallery" />
-          <div className="gallery-heading">
-            <SectionHeading id="gallery-title" motif="garland" kicker={t.galleryKicker} title={t.galleryTitle} accent={t.galleryAccent}>{t.galleryIntro}</SectionHeading>
-            <div className="filters" role="group" aria-label={t.category}>
-              {['all', ...galleryCategories].map((category) => <button className="chip" key={category} type="button" aria-pressed={filter === category} onClick={() => setFilter(category)}>{t[category]}</button>)}
+    <>
+      <AlbumSpread tone="mustard" center={albumPrints.services} left={entryLeft} right={entryRight} to={leadImage ? 'gallery' : undefined} departure={leadInCenter ? 'center' : 'left'} />
+      <section className="gallery-section section" id="gallery" data-chapter="gallery" aria-labelledby="gallery-title">
+        <div className="shell" ref={scope}>
+          <div className={lead ? 'chapter-photo-intro gallery-photo-intro' : undefined}>
+            {lead && renderCard(lead)}
+            <div className="gallery-heading">
+              <SectionHeading id="gallery-title" motif="garland" kicker={t.galleryKicker} title={t.galleryTitle} accent={t.galleryAccent}>{t.galleryIntro}</SectionHeading>
+              <div className="filters" role="group" aria-label={t.category}>
+                {['all', ...galleryCategories].map((category) => <button className="chip" key={category} type="button" aria-pressed={filter === category} onClick={() => setFilter(category)}>{t[category]}</button>)}
+              </div>
             </div>
           </div>
+          {(remainingItems.length > 0 || !visibleItems.length) && <div className={`gallery-grid ${filter === 'all' && remainingItems.length >= 3 ? 'gallery-mosaic' : ''}`}>
+            {remainingItems.map(renderCard)}
+            {!visibleItems.length && <p className="empty-state" role="status">{t.emptyGallery}</p>}
+          </div>}
+          {items.some((item) => imageSource(item.image_url).startsWith('/media/')) && <p className="gallery-note">{t.sampleGallery}</p>}
         </div>
-        <div className={`gallery-grid ${filter === 'all' && visibleItems.length >= 3 ? 'gallery-mosaic' : ''}`} ref={scope} data-chapter-exit>
-          {visibleItems.map((item) => {
-            const title = localize(item, 'title', lang)
-            return <button type="button" className="gallery-card" key={item.id} data-parallax-card aria-label={`${t.openStory}: ${title}`} onClick={(event) => {
-              opener.current = event.currentTarget
-              setStory(item)
-            }}>
-              <GalleryImage key={item.image_url} item={item} alt="" />
-              <span className="gallery-overlay">
-                <span className="eyebrow">{t[item.category]} {localize(item, 'location', lang) && `· ${localize(item, 'location', lang)}`}</span>
-                <strong>{title}</strong>
-              </span>
-              {videoSource(item.embed_url) && <span className="gallery-play"><Play size={18} aria-hidden="true" /></span>}
-            </button>
-          })}
-          {visibleItems.length === 0 && <p className="empty-state" role="status">{t.emptyGallery}</p>}
-        </div>
-        {items.some((item) => imageSource(item.image_url).startsWith('/media/')) && <p className="gallery-note">{t.sampleGallery}</p>}
-        <PrintDeparture to="quote" />
-      </div>
-      {story && <StoryDialog key={story.id} item={story} onClose={() => {
-        setStory(null)
-        opener.current?.focus()
-      }} />}
-    </section>
+        {story && <StoryDialog key={story.id} item={story} onClose={() => {
+          setStory(null)
+          opener.current?.focus()
+        }} />}
+      </section>
+      <AlbumSpread tone="leaf" center={exitCenter} left={exitLeft} right={albumPrints.quote} to="quote" departure="right" />
+    </>
   )
 }

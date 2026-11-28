@@ -63,7 +63,7 @@ Each chapter has a stationary `data-chapter` container. Its `data-chapter-exit` 
 
 The five illustrations in `WeddingMotifs.jsx` follow the homepage's golden thread. Place a `MotifDock` beside a section heading to set a landing point. `connectMotifJourney` measures those points on ScrollTrigger refresh and moves one decorative carrier as the page scrolls. With reduced motion, each illustration sits beside its own heading.
 
-The photo transitions use the bundled images in `AlbumPrints.jsx`. Each transition pairs a `data-print-from` frame with a matching `data-print-to` frame. The image moves between them on scroll, including the opening gaye holud print that becomes the Heritage photograph. The reduced-motion layout shows the landing photographs in their chapter frames.
+The photo transitions pair a `data-print-from` frame with a matching `data-print-to` frame. The opening gaye holud print becomes the Heritage photograph. `AlbumSpread` opens three prints at the end of Services, Gallery and the quote builder, then sends one into the next chapter. The Gallery handoff lands on its clickable featured photo and follows the selected filter. The reduced-motion layout shows the landing photographs in their chapter frames.
 
 ## Sample images
 

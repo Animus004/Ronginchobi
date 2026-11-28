@@ -3,7 +3,7 @@ import { pillars } from '../data/catalog'
 import { localize } from '../data/translations'
 import { useLang } from '../context/LangContext'
 import SectionHeading from './SectionHeading'
-import { ChapterPrint, PrintDeparture } from './AlbumPrints'
+import { ChapterPrint } from './AlbumPrints'
 
 const icons = { cinema: Camera, digital: Globe2, venue: Landmark, decor: Flower2, catering: Utensils, rituals: Music2 }
 
@@ -33,7 +33,6 @@ export default function ServicesSection({ services, onChoose }) {
           )
         })}
       </div>
-      <PrintDeparture to="gallery" />
     </section>
   )
 }

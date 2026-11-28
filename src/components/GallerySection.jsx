@@ -88,7 +88,7 @@ export default function GallerySection({ items }) {
 
   return (
     <>
-      <AlbumSpread tone="mustard" center={albumPrints.services} left={entryLeft} right={entryRight} to={leadImage ? 'gallery' : undefined} departure={leadInCenter ? 'center' : 'left'} />
+      <AlbumSpread tone="mustard" center={albumPrints.mustard} left={entryLeft} right={entryRight} from="mustard" to={leadImage ? 'gallery' : undefined} departure={leadInCenter ? 'center' : 'left'} />
       <section className="gallery-section section" id="gallery" data-chapter="gallery" aria-labelledby="gallery-title">
         <div className="shell" ref={scope}>
           <div className={lead ? 'chapter-photo-intro gallery-photo-intro' : undefined}>

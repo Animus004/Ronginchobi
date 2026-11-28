@@ -7,9 +7,10 @@ const layerHeight = 240
 const mix = (a, b, t) => a + (b - a) * t
 const pixels = (value) => parseFloat(value) || 0
 const smooth = (value) => value * value * (3 - 2 * value)
+const clamp = (value, low, high) => Math.max(low, Math.min(high, value))
 const framePhoto = (frame) => frame?.matches('img') ? frame : frame?.querySelector('img')
 
-function measureFrame(frame, scroll) {
+function measureFrame(frame, scroll, stageTop) {
   const rect = frame.getBoundingClientRect()
   const width = frame.offsetWidth
   const height = frame.offsetHeight
@@ -17,13 +18,20 @@ function measureFrame(frame, scroll) {
   const style = getComputedStyle(frame)
   const photoStyle = getComputedStyle(photo)
   const stage = frame.closest('.album-playing .album-stage, [data-album-stage]')
+  const rail = frame.closest('[data-print-rail]')
   const matrix = new DOMMatrixReadOnly(style.transform === 'none' ? undefined : style.transform)
   const position = photoStyle.objectPosition.split(' ').map(pixels)
+  let top = rect.top + scroll
+  if (stage) {
+    const release = stage.parentElement.getBoundingClientRect().bottom + scroll - stage.offsetHeight
+    top = (stageTop ?? release) + frame.offsetTop
+  } else if (rail) {
+    // The entry flight targets the print's resting position before it sticks.
+    top = rail.getBoundingClientRect().top + scroll
+  }
   return {
     x: stage ? stage.getBoundingClientRect().left + frame.offsetLeft + width / 2 : rect.left + rect.width / 2,
-    y: stage
-      ? stage.parentElement.getBoundingClientRect().bottom + scroll - stage.offsetHeight + frame.offsetTop + height / 2
-      : rect.top + scroll + rect.height / 2,
+    y: top + (stage || rail ? height : rect.height) / 2,
     width, height,
     angle: stage ? Number(frame.dataset.releaseAngle ?? -9) : Math.atan2(matrix.b, matrix.a) * 180 / Math.PI,
     left: pixels(style.paddingLeft) + pixels(style.borderLeftWidth),
@@ -40,10 +48,12 @@ function draw(flight, scroll) {
   const progress = (scroll - start) / (end - start)
   const t = smooth(progress)
   const arc = Math.sin(Math.PI * t)
-  const width = mix(from.width, to.width, t)
-  const height = mix(from.height, to.height, t)
+  // Follow the edge of the service cards before opening into the centre.
+  const across = flight.fromRail ? smooth(clamp((progress - 0.42) / 0.58, 0, 1)) : t
+  const width = mix(from.width, to.width, across)
+  const height = mix(from.height, to.height, across)
   const laneAmount = flight.lane ? smooth(Math.min(1, progress / 0.16, (1 - progress) / 0.2)) : 0
-  const x = mix(mix(from.x, to.x, t), flight.lane?.x ?? 0, laneAmount)
+  const x = mix(mix(from.x, to.x, across), flight.lane?.x ?? 0, laneAmount)
   const y = mix(from.y - start, to.y - end, t) - 28 * arc
   const angle = mix(from.angle, to.angle, t) - 4 * arc
   const left = mix(from.left, to.left, t)
@@ -105,14 +115,35 @@ export function connectPhotoHandoffs(page) {
         flight.from = measureFrame(source, scroll)
         flight.to = measureFrame(target, scroll)
         const reel = source.closest('.album-playing, [data-album-reel]')
-        const launch = reel
+        const rail = source.closest('[data-print-rail]')
+        const targetRail = target.closest('[data-print-rail]')
+        let launch = reel
           ? reel.getBoundingClientRect().bottom + scroll - height
           : Math.min(flight.from.y - height * 0.42, flight.to.y - height * 0.89)
+        let finish = flight.to.y - height * 0.59
+        flight.fromRail = Boolean(rail)
+        if (rail) {
+          const sourceBottom = rail.getBoundingClientRect().bottom + scroll
+          const stage = target.closest('[data-album-stage]')
+          const spread = stage.parentElement
+          const stageInset = pixels(getComputedStyle(stage).top)
+          const stageStart = spread.getBoundingClientRect().top + scroll - stageInset
+          // Join the album before its side prints fan out.
+          finish = stageStart + (spread.offsetHeight - stage.offsetHeight) * 0.34
+          launch = sourceBottom - flight.from.height - pixels(getComputedStyle(source).top)
+          flight.from.y = sourceBottom - flight.from.height / 2
+          flight.to = measureFrame(target, scroll, finish + stageInset)
+        }
         flight.start = Math.max(landing, launch, 0)
-        flight.end = Math.min(self.end, Math.max(flight.start + height * 0.16, flight.to.y - height * 0.59))
+        flight.end = Math.min(self.end, rail ? finish : Math.max(flight.start + height * 0.16, finish))
+        if (targetRail) {
+          const bounds = targetRail.getBoundingClientRect()
+          flight.to.y = clamp(flight.end + pixels(getComputedStyle(target).top),
+            bounds.top + scroll, bounds.bottom + scroll - flight.to.height) + flight.to.height / 2
+        }
         flight.ready = flight.start < flight.end
         if (flight.ready) landing = flight.end
-        flight.tuck = window.innerWidth < 768 ? 0.38 : 0.15
+        flight.tuck = rail ? 0 : window.innerWidth < 768 ? 0.38 : 0.15
         flight.lane = null
         if (chapter === 'services') {
           const copy = page.querySelector('.heritage-copy')

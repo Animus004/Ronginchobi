@@ -1,13 +1,14 @@
 export const albumPrints = {
   heritage: '/media/gaye-holud.webp',
   services: '/media/gaye-holud.webp',
+  mustard: '/media/gaye-holud.webp',
   gallery: '/media/rajbari-wedding.webp',
   quote: '/media/bengali-wedding.webp',
   contact: '/media/odisha-coast.webp',
 }
 
-export function ChapterPrint({ to }) {
-  return <div className="chapter-print" data-print-to={to} aria-hidden="true">
+export function ChapterPrint({ to, from }) {
+  return <div className="chapter-print" data-print-to={to} data-print-from={from} aria-hidden="true">
     <img src={albumPrints[to]} alt="" decoding="async" loading="lazy" />
   </div>
 }

@@ -11,6 +11,7 @@ export const motionAllowed = '(prefers-reduced-motion: no-preference)'
 export function createAlbumSpreads(page) {
   for (const reel of page.querySelectorAll('[data-album-reel]')) {
     const stage = reel.querySelector('[data-album-stage]')
+    const wash = stage.querySelector('.chapter-album-wash')
     const center = stage.querySelector('[data-album-center]')
     const sides = stage.querySelectorAll('[data-album-side]')
     const timeline = gsap.timeline({
@@ -23,10 +24,21 @@ export function createAlbumSpreads(page) {
         invalidateOnRefresh: true,
       },
     })
-    timeline.fromTo(stage.querySelector('.chapter-album-wash'), { opacity: 0 }, { opacity: 1, duration: 0.5 }, 0)
-      .fromTo(center, { xPercent: 24, yPercent: 8, scale: 0.78, rotation: 3 },
-        { xPercent: 0, yPercent: 0, scale: 1, rotation: -4, duration: 0.55 }, 0)
-      .fromTo(sides, {
+    // A print arriving from another chapter is positioned by the shared flight.
+    if (center.hasAttribute('data-print-to')) {
+      gsap.fromTo(wash, { opacity: 0 }, {
+        opacity: 1, ease: 'none',
+        scrollTrigger: {
+          trigger: reel, start: 'top 72%', end: () => 'top ' + getComputedStyle(stage).top, scrub: true,
+        },
+      })
+      timeline.set(center, { rotation: -4 }, 0)
+    } else {
+      timeline.fromTo(wash, { opacity: 0 }, { opacity: 1, duration: 0.5 }, 0)
+        .fromTo(center, { xPercent: 24, yPercent: 8, scale: 0.78, rotation: 3 },
+          { xPercent: 0, yPercent: 0, scale: 1, rotation: -4, duration: 0.55 }, 0)
+    }
+    timeline.fromTo(sides, {
         opacity: 0, scale: 0.72,
         xPercent: (_, side) => side.dataset.albumSide === 'left' ? 80 : -80,
         rotation: 0,

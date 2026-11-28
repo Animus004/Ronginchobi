@@ -1,14 +1,15 @@
 import { useLang } from '../context/LangContext'
 import { AlponaCorner } from './Alpona'
+import { albumPrints } from './AlbumPrints'
 import { MotifDock } from './MotifJourney'
 
 export default function HeritageSection() {
   const { t } = useLang()
   return <section id="heritage" data-chapter="heritage" className="heritage-section" aria-labelledby="heritage-title">
     <div className="shell heritage-spread">
-      <div className="heritage-plate" data-chapter-exit>
+      <div className="heritage-plate" data-print-to="heritage" data-print-from="services">
         <div className="heritage-photo">
-          <img src="/media/gaye-holud.webp" width="1000" height="750" loading="lazy" alt={t.heritageAlt} />
+          <img src={albumPrints.heritage} width="1000" height="750" loading="lazy" alt={t.heritageAlt} />
         </div>
         <span className="heritage-corner" data-frame-depth><AlponaCorner /></span>
       </div>

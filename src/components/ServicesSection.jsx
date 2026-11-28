@@ -3,6 +3,7 @@ import { pillars } from '../data/catalog'
 import { localize } from '../data/translations'
 import { useLang } from '../context/LangContext'
 import SectionHeading from './SectionHeading'
+import { ChapterPrint, PrintDeparture } from './AlbumPrints'
 
 const icons = { cinema: Camera, digital: Globe2, venue: Landmark, decor: Flower2, catering: Utensils, rituals: Music2 }
 
@@ -10,7 +11,10 @@ export default function ServicesSection({ services, onChoose }) {
   const { lang, t } = useLang()
   return (
     <section className="section shell" id="services" data-chapter="services" aria-labelledby="services-title">
-      <SectionHeading id="services-title" motif="leaf" kicker={t.serviceKicker} title={t.serviceTitle} accent={t.serviceAccent}>{t.serviceIntro}</SectionHeading>
+      <div className="chapter-photo-intro service-photo-intro">
+        <ChapterPrint to="services" />
+        <SectionHeading id="services-title" motif="leaf" kicker={t.serviceKicker} title={t.serviceTitle} accent={t.serviceAccent}>{t.serviceIntro}</SectionHeading>
+      </div>
       <div className="service-grid grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3" data-chapter-exit>
         {pillars.map((pillar) => {
           const Icon = icons[pillar.id]
@@ -29,6 +33,7 @@ export default function ServicesSection({ services, onChoose }) {
           )
         })}
       </div>
+      <PrintDeparture to="gallery" />
     </section>
   )
 }

@@ -19,7 +19,7 @@ export function createChapterHandoffs(chapters) {
         trigger: incoming, start: 'clamp(top 98%)', end: 'clamp(top 42%)', scrub: true,
       },
     })
-    timeline.to(outgoing, { y: -14, opacity: 0.78, duration: 0.75 }, 0)
+    if (outgoing.length) timeline.to(outgoing, { y: -14, opacity: 0.78, duration: 0.75 }, 0)
     timeline.fromTo(incoming.querySelector('[data-chapter-enter]'),
       { y: 26, opacity: 0.72 }, { y: 0, opacity: 1, duration: 0.8 }, 0.12)
     timeline.fromTo(incoming.querySelector('[data-chapter-detail]'),

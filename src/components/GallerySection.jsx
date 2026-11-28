@@ -3,6 +3,7 @@ import { ImageOff, Play, X } from 'lucide-react'
 import { galleryCategories, localize } from '../data/translations'
 import { useLang } from '../context/LangContext'
 import { imageSource, videoSource } from '../lib/media'
+import { ChapterPrint, PrintDeparture } from './AlbumPrints'
 import SectionHeading from './SectionHeading'
 import { useGalleryMotion } from '../hooks/albumMotion'
 
@@ -60,10 +61,13 @@ export default function GallerySection({ items }) {
   return (
     <section className="gallery-section section" id="gallery" data-chapter="gallery" aria-labelledby="gallery-title">
       <div className="shell">
-        <div className="gallery-heading">
-          <SectionHeading id="gallery-title" motif="garland" kicker={t.galleryKicker} title={t.galleryTitle} accent={t.galleryAccent}>{t.galleryIntro}</SectionHeading>
-          <div className="filters" role="group" aria-label={t.category}>
-            {['all', ...galleryCategories].map((category) => <button className="chip" key={category} type="button" aria-pressed={filter === category} onClick={() => setFilter(category)}>{t[category]}</button>)}
+        <div className="chapter-photo-intro gallery-photo-intro">
+          <ChapterPrint to="gallery" />
+          <div className="gallery-heading">
+            <SectionHeading id="gallery-title" motif="garland" kicker={t.galleryKicker} title={t.galleryTitle} accent={t.galleryAccent}>{t.galleryIntro}</SectionHeading>
+            <div className="filters" role="group" aria-label={t.category}>
+              {['all', ...galleryCategories].map((category) => <button className="chip" key={category} type="button" aria-pressed={filter === category} onClick={() => setFilter(category)}>{t[category]}</button>)}
+            </div>
           </div>
         </div>
         <div className={`gallery-grid ${filter === 'all' && visibleItems.length >= 3 ? 'gallery-mosaic' : ''}`} ref={scope} data-chapter-exit>
@@ -84,6 +88,7 @@ export default function GallerySection({ items }) {
           {visibleItems.length === 0 && <p className="empty-state" role="status">{t.emptyGallery}</p>}
         </div>
         {items.some((item) => imageSource(item.image_url).startsWith('/media/')) && <p className="gallery-note">{t.sampleGallery}</p>}
+        <PrintDeparture to="quote" />
       </div>
       {story && <StoryDialog key={story.id} item={story} onClose={() => {
         setStory(null)

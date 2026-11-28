@@ -5,6 +5,7 @@ import { useLang } from '../context/LangContext'
 import { motionAllowed } from '../hooks/albumMotion'
 import { Alpona, AlponaCorner } from './Alpona'
 import { MotifDock } from './MotifJourney'
+import { albumPrints } from './AlbumPrints'
 
 // Leave room for both languages and the opening portrait before pinning.
 const albumMotionQuery = [
@@ -84,7 +85,7 @@ export default function Hero() {
             </figure>
           </div>
           <div className="album-spread" aria-hidden="true">
-            <img className="album-print" src="/media/gaye-holud.webp" alt="" />
+            <img className="album-print" data-print-from="heritage" src={albumPrints.heritage} alt="" />
             <img className="album-print" src="/media/rajbari-wedding.webp" alt="" />
             <p className="album-credit">{t.cinemaBrand}</p>
           </div>

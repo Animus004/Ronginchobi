@@ -6,7 +6,8 @@ import { defaultSettings, demoGallery, demoServices } from './data/catalog'
 import { localize } from './data/translations'
 import { instagramLink, whatsappLink } from './lib/quote'
 import { supabase } from './lib/supabase'
-import { Alpona, AlponaDivider } from './components/Alpona'
+import { Alpona } from './components/Alpona'
+import { ChapterPrint } from './components/AlbumPrints'
 import Navbar, { Brand } from './components/Navbar'
 import SmoothScroll from './components/SmoothScroll'
 import Hero from './components/Hero'
@@ -57,6 +58,7 @@ function Footer({ settings }) {
     <footer id="contact" className="site-footer" data-chapter="contact">
       <div className="shell">
         <div className="footer-main">
+          <ChapterPrint to="contact" />
           <div>
             <p className="eyebrow"><Alpona />{t.contact}</p>
             <h2 data-chapter-enter>{t.contactTitle} <em>{t.contactAccent}</em></h2>
@@ -88,7 +90,6 @@ function Home() {
         <Hero />
         <HeritageSection />
         <ServicesSection services={catalog.services} onChoose={(id) => setOpenPillars([id])} />
-        <AlponaDivider />
         <GallerySection items={catalog.gallery} />
         <QuoteBuilder services={catalog.services} liveCatalog={catalog.live} settings={catalog.settings} openPillars={openPillars}
           togglePillar={(id) => setOpenPillars((open) => open.includes(id) ? open.filter((value) => value !== id) : [...open, id])} />
